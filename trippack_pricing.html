@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TripPack — Business Listings & Pricing</title>
+<style>
+:root {
+  --deep:  #0f3d3e;
+  --deep2: #175356;
+  --ochre: #e0a82e;
+  --mist:  #eaf2f0;
+  --ink:   #14221f;
+  --muted: #5a6e69;
+  --sand:  #c9b98f;
+  --card:  #fff;
+  --line:  #d6e2df;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 16px/1.6 system-ui, sans-serif; background: var(--mist); color: var(--ink); }
+
+/* ── header ── */
+.hdr {
+  background: linear-gradient(135deg, var(--deep), var(--deep2));
+  color: #fff; padding: 2.5rem 1rem 3.5rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+.hdr::before, .hdr::after {
+  content: ""; position: absolute; border-radius: 50%;
+  opacity: .12; background: var(--ochre);
+}
+.hdr::before { width: 320px; height: 320px; top: -120px; left: -80px; }
+.hdr::after  { width: 240px; height: 240px; bottom: -100px; right: -60px; }
+.logo { display: inline-flex; align-items: center; gap: .7rem; margin-bottom: 1rem; }
+.logo-badge {
+  background: var(--ochre); color: var(--deep);
+  font: 700 1.6rem system-ui; width: 54px; height: 54px;
+  border-radius: 14px; display: flex; align-items: center; justify-content: center;
+}
+.logo-name { font: 700 2rem system-ui; }
+.hdr h1 { font: 700 2.2rem/1.2 Georgia, serif; margin-bottom: .6rem; }
+.hdr p  { font-size: 1.05rem; opacity: .88; max-width: 540px; margin: 0 auto; }
+.badge-row { margin-top: 1.4rem; display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+.badge {
+  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.3);
+  border-radius: 99px; padding: .3rem .9rem; font-size: .9rem;
+}
+
+/* ── layout ── */
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+section { padding: 3rem 0; }
+h2 { font: 700 1.6rem Georgia, serif; margin-bottom: .4rem; }
+.sub { color: var(--muted); margin-bottom: 2rem; }
+
+/* ── pricing cards ── */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.2rem;
+}
+.plan {
+  background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 18px; padding: 1.6rem 1.4rem;
+  position: relative; transition: box-shadow .2s;
+}
+.plan:hover { box-shadow: 0 6px 24px #0f3d3e22; }
+.plan.featured {
+  border-color: var(--ochre); border-width: 2px;
+  box-shadow: 0 4px 20px #e0a82e30;
+}
+.plan-badge {
+  position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+  background: var(--ochre); color: var(--deep);
+  font: 700 .8rem system-ui; padding: .25rem .9rem; border-radius: 99px;
+  white-space: nowrap;
+}
+.plan-name  { font: 700 1.15rem system-ui; color: var(--deep2); }
+.plan-price {
+  font: 700 2.6rem Georgia, serif; color: var(--ink);
+  margin: .6rem 0 .15rem;
+}
+.plan-price span { font: 400 1rem system-ui; color: var(--muted); }
+.plan-desc { color: var(--muted); font-size: .92rem; margin-bottom: 1.2rem; }
+.plan ul { list-style: none; }
+.plan li {
+  padding: .4rem 0; border-bottom: 1px solid var(--line);
+  font-size: .95rem; display: flex; gap: .6rem; align-items: flex-start;
+}
+.plan li:last-child { border: none; }
+.plan li::before { content: "✓"; color: var(--ochre); font-weight: 700; flex: none; }
+.plan li.no { opacity: .45; }
+.plan li.no::before { content: "–"; color: var(--muted); }
+.cta {
+  display: block; text-align: center; margin-top: 1.4rem;
+  background: var(--deep); color: #fff; border: none; border-radius: 10px;
+  padding: .75rem; font: 600 1rem system-ui; cursor: pointer;
+  text-decoration: none;
+}
+.plan.featured .cta { background: var(--ochre); color: var(--deep); }
+
+/* ── features table ── */
+.feat-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .8rem;
+}
+.feat {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 12px; padding: 1rem 1.1rem;
+  display: flex; gap: .7rem; align-items: flex-start;
+}
+.feat-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--ochre); flex: none; margin-top: 6px;
+}
+.feat-title { font-weight: 700; font-size: .95rem; }
+.feat-desc  { font-size: .88rem; color: var(--muted); }
+
+/* ── comparison ── */
+.cmp { width: 100%; border-collapse: collapse; }
+.cmp th, .cmp td { padding: .75rem 1rem; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.cmp th { background: var(--deep); color: #fff; text-align: left; }
+.cmp th:not(:first-child) { text-align: center; }
+.cmp td:not(:first-child) { text-align: center; }
+.cmp tr:nth-child(even) td { background: var(--mist); }
+.cmp .yes { color: var(--ochre); font-weight: 700; }
+.cmp .no  { color: var(--muted); }
+.cmp .hl  { font-weight: 700; }
+
+/* ── faq ── */
+.faq-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-bottom: .8rem; }
+.faq-q { padding: 1rem 1.2rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
+.faq-a { padding: 0 1.2rem 1rem; color: var(--muted); display: none; }
+.faq-item.open .faq-a { display: block; }
+.faq-item.open .arr { transform: rotate(180deg); }
+.arr { transition: transform .2s; display: inline-block; }
+
+/* ── contact ── */
+.contact {
+  background: linear-gradient(135deg, var(--deep), var(--deep2));
+  color: #fff; border-radius: 20px; padding: 2.5rem 2rem; text-align: center;
+}
+.contact h2 { color: #fff; margin-bottom: .5rem; }
+.contact p  { opacity: .88; margin-bottom: 1.5rem; }
+.contact-btns { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+.contact-btns a {
+  padding: .75rem 1.6rem; border-radius: 10px; font: 600 1rem system-ui;
+  text-decoration: none; display: inline-block;
+}
+.btn-wa  { background: #25d366; color: #fff; }
+.btn-call{ background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.4); }
+
+/* ── footer ── */
+footer {
+  text-align: center; padding: 1.5rem; color: var(--muted); font-size: .9rem;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .hdr h1 { font-size: 1.6rem; }
+  .plan-price { font-size: 2rem; }
+  .cmp { font-size: .85rem; }
+  .cmp th, .cmp td { padding: .5rem .6rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<div class="hdr">
+  <div class="logo">
+    <div class="logo-badge">TP</div>
+    <div class="logo-name">TripPack</div>
+  </div>
+  <h1>Get Your Business in Front of Every Visitor</h1>
+  <p>TripPack is Zambia's offline-first travel guide. Tourists find you, call you and visit your website — even without internet.</p>
+  <div class="badge-row">
+    <span class="badge">📍 Livingstone</span>
+    <span class="badge">🌍 Southern Africa</span>
+    <span class="badge">✅ Works Offline</span>
+    <span class="badge">📱 No App Download</span>
+  </div>
+</div>
+
+<!-- ── PRICING ── -->
+<section>
+  <div class="wrap">
+    <h2>Simple, Transparent Pricing</h2>
+    <p class="sub">All prices in Zambian Kwacha (ZMW) · Billed monthly · Cancel any time</p>
+
+    <div class="plans">
+
+      <!-- FREE -->
+      <div class="plan">
+        <div class="plan-name">Free Listing</div>
+        <div class="plan-price">K0 <span>/ month</span></div>
+        <div class="plan-desc">Get discovered at no cost. Great for getting started.</div>
+        <ul>
+          <li>Name, description and category</li>
+          <li>GPS location and directions</li>
+          <li>Opening hours and entry fee</li>
+          <li>Basic visitor tips</li>
+          <li class="no">Photos (up to 8)</li>
+          <li class="no">Audio guides</li>
+          <li class="no">Your website link</li>
+          <li class="no">Phone number visible</li>
+          <li class="no">Business dashboard and stats</li>
+          <li class="no">Featured badge</li>
+        </ul>
+        <a class="cta" href="#contact">Get Listed Free</a>
+      </div>
+
+      <!-- STANDARD -->
+      <div class="plan">
+        <div class="plan-name">Standard</div>
+        <div class="plan-price">K500 <span>/ month</span></div>
+        <div class="plan-desc">Everything you need to attract and convert visitors.</div>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Up to 8 photos</li>
+          <li>Audio guide in English</li>
+          <li>Your website link (visitors tap to book)</li>
+          <li>Phone number — one-tap call</li>
+          <li>Your own business login</li>
+          <li>Dashboard: views, calls, website taps</li>
+          <li>Manage your own listing and photos</li>
+          <li class="no">Featured badge</li>
+          <li class="no">Priority placement</li>
+        </ul>
+        <a class="cta" href="#contact">Get Started</a>
+      </div>
+
+      <!-- FEATURED -->
+      <div class="plan featured">
+        <div class="plan-badge">⭐ Most Popular</div>
+        <div class="plan-name">Featured</div>
+        <div class="plan-price">K1,200 <span>/ month</span></div>
+        <div class="plan-desc">Appear first. Get seen before anyone else in your destination.</div>
+        <ul>
+          <li>Everything in Standard</li>
+          <li>Gold Featured badge on your listing</li>
+          <li>Top of the places list — always first</li>
+          <li>Audio guides in English + local language</li>
+          <li>Seasonal alerts and event promotions</li>
+          <li>Monthly performance report</li>
+          <li>Priority support from TripPack team</li>
+          <li>Limited spots per destination</li>
+        </ul>
+        <a class="cta" href="#contact">Claim Your Spot</a>
+      </div>
+
+    </div>
+
+    <!-- setup fee note -->
+    <p style="margin-top:1.4rem;color:var(--muted);font-size:.93rem;text-align:center">
+      One-time setup fee of <strong>K300</strong> for Standard and Featured (includes photo upload and listing creation).
+      <strong>First month is FREE</strong> — no payment until you are happy with your listing.
+    </p>
+  </div>
+</section>
+
+<!-- ── WHAT YOU GET ── -->
+<section style="background:var(--card);padding:3rem 0">
+  <div class="wrap">
+    <h2>What Every Business Gets</h2>
+    <p class="sub">Built to help small tourism businesses compete with large hotels and international booking platforms.</p>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-dot"></div><div><div class="feat-title">Offline visibility</div><div class="feat-desc">Visitors find you even with no data or Wi-Fi — vital near parks and lodges.</div></div></div>
+      <div class="feat"><div class="feat-dot"></div><div><div class="feat-title">Your own website</div><div class="feat-desc">We link directly to your site. You handle the booking. We send the visitor.</div></div></div>
+      <div class="feat"><div class="feat-dot"></div><div><div class="feat-title">Photos and audio</div><div class="feat-desc">Show visitors what you offer before they arrive. Audio guides in local languages.</div></div></div>
+      <div class="feat"><div class="feat-dot"></div><div><div class="feat-title">One-tap call</div><div class="feat-desc">Visitors call you directly from your listing without searching for a number.</div></div></div>
+      <div class="feat"><div class="feat-dot"></div><div><div class="feat-title">GPS directions</div><div class="feat-desc">Opens the visitor's maps app with your exact location — no more getting lost.</div></div></div>
+      <div class="feat"><div class="feat-dot"></div><div><div class="feat-title">Real stats</div><div class="feat-desc">See exactly how many people viewed, called and tapped your website each month.</div></div></div>
+      <div class="feat"><div class="feat-dot"></div><div><div class="feat-title">Events calendar</div><div class="feat-desc">Promote your events and special nights directly in the app's calendar.</div></div></div>
+      <div class="feat"><div class="feat-dot"></div><div><div class="feat-title">Seasonal alerts</div><div class="feat-desc">Push a timely message to visitors — e.g. "December special: 15% off all rooms."</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARISON TABLE ── -->
+<section>
+  <div class="wrap">
+    <h2>Plan Comparison</h2>
+    <p class="sub">See exactly what is included in each plan.</p>
+    <div style="overflow-x:auto">
+    <table class="cmp">
+      <tr>
+        <th>Feature</th>
+        <th>Free</th>
+        <th>Standard<br><small>K500/mo</small></th>
+        <th>Featured<br><small>K1,200/mo</small></th>
+      </tr>
+      <tr><td class="hl">Basic listing (name, description, hours)</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">GPS directions</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Photos (up to 8)</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Website link (visitors tap to book)</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Phone number — one-tap call</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Audio guide (English)</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Business login and dashboard</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Monthly stats report</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Featured badge + top placement</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Audio guide in local language</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Seasonal alerts and event promotions</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+      <tr><td class="hl">Priority support</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section style="background:var(--card);padding:3rem 0">
+  <div class="wrap">
+    <h2>Frequently Asked Questions</h2>
+    <p class="sub" style="margin-bottom:1.5rem">Everything a lodge or operator usually asks.</p>
+
+    <div class="faq-item open">
+      <div class="faq-q">Do you handle bookings and payments? <span class="arr">▾</span></div>
+      <div class="faq-a">No. TripPack shows visitors your listing and sends them to your own website to book. You keep 100% of the booking and handle payments your own way. We are a marketing and discovery tool, not a booking agent.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What does the first month free mean? <span class="arr">▾</span></div>
+      <div class="faq-a">We set up your listing and you use it for one full month at no cost. After that, you decide whether to continue and choose a plan. No payment details are needed upfront.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I update my listing myself? <span class="arr">▾</span></div>
+      <div class="faq-a">Yes. Standard and Featured operators get their own business login at trippack.com/business. You can update your description, hours, fees, photos and website link any time, day or night.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How do visitors find my listing? <span class="arr">▾</span></div>
+      <div class="faq-a">Visitors open TripPack in any browser — no app download needed. They browse by category or search by name. Featured listings appear at the top of the list with a gold badge so they are seen first.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if I do not have a website? <span class="arr">▾</span></div>
+      <div class="faq-a">That is fine. You can still list your business with your phone number and description. Visitors will call you directly. If you would like a website, TripPack can help you build one — ask us for a quote.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How many Featured spots are available? <span class="arr">▾</span></div>
+      <div class="faq-a">We limit Featured listings to keep the badge meaningful. In Livingstone there are currently a small number of Featured spots available. Once they are filled, we operate a waiting list.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I cancel at any time? <span class="arr">▾</span></div>
+      <div class="faq-a">Yes. There are no contracts. If you want to cancel, let us know before the next billing date and we will not charge you. Your listing will move to the Free plan.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Ready to Get Started?</h2>
+      <p>Send us a message on WhatsApp or give us a call. We will set up your listing and you can try it free for one month — no payment needed.</p>
+      <div class="contact-btns">
+        <a class="btn-wa" href="https://wa.me/260977740133?text=Hello%2C%20I%20would%20like%20to%20list%20my%20business%20on%20TripPack." target="_blank">
+          WhatsApp Us
+        </a>
+        <a class="btn-call" href="tel:+260977740133">
+          Call Us
+        </a>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>TripPack · Smart Africa Travel · Built in Zambia 🇿🇲</p>
+  <p style="margin-top:.3rem">Helping tourists discover Livingstone, Victoria Falls, South Luangwa and beyond.</p>
+</footer>
+
+<script>
+document.querySelectorAll(".faq-q").forEach(q => {
+  q.addEventListener("click", () => {
+    const item = q.parentElement;
+    const wasOpen = item.classList.contains("open");
+    document.querySelectorAll(".faq-item").forEach(i => i.classList.remove("open"));
+    if (!wasOpen) item.classList.add("open");
+  });
+});
+</script>
+</body>
+</html>
